@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapman's Body Shop | Auto body and paint in Celina</title>
+<style>
+@font-face{font-family:"Big Shoulders";src:url(assets/fonts/BigShouldersDisplay.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Plex Mono";src:url(assets/fonts/IBMPlexMono-Regular.ttf);font-weight:400}
+@font-face{font-family:"Plex Mono";src:url(assets/fonts/IBMPlexMono-Medium.ttf);font-weight:500}
+@font-face{font-family:"Work Sans";src:url(assets/fonts/WorkSans.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#14050a;color:#f4eee6}
+body{font-family:"Work Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden;background:#1a060c url(assets/panel-paint.jpg) center/cover no-repeat}
+.hero .refl{position:absolute;inset:-2% 0;background:url(assets/panel-reflect.png) center/cover no-repeat;mix-blend-mode:screen;pointer-events:none;will-change:transform}
+nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:30px 56px}
+.name{font-family:"Big Shoulders";font-weight:800;font-size:30px;letter-spacing:.04em;text-transform:uppercase;line-height:.9}
+.name small{display:block;font-family:"Plex Mono";font-weight:400;font-size:12px;letter-spacing:.18em;opacity:.75;margin-top:6px}
+nav .r{display:flex;gap:34px;align-items:center;font-family:"Plex Mono";font-size:14px;letter-spacing:.06em}
+nav .call{font-family:"Big Shoulders";font-weight:800;font-size:30px;letter-spacing:.02em}
+h1{position:absolute;z-index:2;right:56px;top:17vh;width:58%;font-family:"Big Shoulders";font-weight:900;text-transform:uppercase;
+  font-size:min(15.2vw,26vh);line-height:.8;letter-spacing:-.005em;text-align:right;color:#f1ece4;
+  text-shadow:0 1px 0 rgba(255,255,255,.25),0 -1px 0 rgba(0,0,0,.4)}
+h1 span{display:block}
+.lede{position:absolute;z-index:4;left:56px;bottom:58px;max-width:470px;font-size:19px;line-height:1.45;color:#efe5df}
+.lede b{font-weight:600;color:#fff}
+.cta{position:absolute;z-index:4;right:56px;bottom:52px;display:flex;gap:28px;align-items:flex-end;text-align:right}
+.cta .ph{font-family:"Big Shoulders";font-weight:900;font-size:64px;line-height:.9}
+.cta .ad{font-family:"Plex Mono";font-size:14px;line-height:1.6;letter-spacing:.04em;opacity:.85}
+/* repair order */
+.shop{position:relative;padding:110px 56px 120px;background:#1a060c url(assets/panel-paint.jpg) center 70%/cover no-repeat}
+.shop:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,2,5,.55),rgba(10,2,5,.15) 40%,rgba(10,2,5,.6))}
+.ro{position:relative;margin:0 auto;max-width:1060px;background:#f3efe6;color:#1d1a17;padding:46px 54px 50px;
+  transform:rotate(-1.1deg);box-shadow:0 1px 1px rgba(0,0,0,.4),0 14px 24px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.35);
+  background-image:radial-gradient(rgba(120,100,70,.06) 1px,transparent 1.2px),linear-gradient(180deg,#f6f2ea,#ede7dc);background-size:5px 5px,100% 100%}
+.ro .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1d1a17;padding-bottom:16px}
+.ro .hd .t{font-family:"Big Shoulders";font-weight:900;font-size:58px;line-height:.85;text-transform:uppercase;color:#5a0f1e}
+.ro .hd .m{font-family:"Plex Mono";font-size:13px;line-height:1.6;text-align:right;letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:0 54px;margin-top:8px}
+.row{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid rgba(29,26,23,.28);padding:13px 0;font-size:18px}
+.box{flex:none;width:17px;height:17px;border:1.6px solid #1d1a17;position:relative;top:2px}
+.box.x:after{content:"";position:absolute;left:3px;top:-5px;width:6px;height:13px;border-right:2.4px solid #5a0f1e;border-bottom:2.4px solid #5a0f1e;transform:rotate(40deg)}
+.lab{font-family:"Plex Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b625a;padding:18px 0 4px}
+.val{font-family:"Big Shoulders";font-weight:800;font-size:40px;line-height:1;color:#1d1a17}
+.val.s{font-size:30px}
+footer{padding:34px 56px;display:flex;justify-content:space-between;font-family:"Plex Mono";font-size:12px;letter-spacing:.08em;color:#bfa9ad;background:#10040a}
+@media (max-width:760px){
+  .hero{height:auto;min-height:0;aspect-ratio:390/844;background-image:url(assets/panel-phone-paint.jpg)}
+  .hero .refl{background-image:url(assets/panel-phone-reflect.png)}
+  nav{padding:20px 22px;align-items:flex-start}
+  .name{font-size:22px}.name small{font-size:10px}
+  nav .r{display:none}
+      h1{left:22px;right:22px;width:auto;top:112px;text-align:left;font-size:24vw;line-height:.8}
+  .lede{left:22px;right:22px;bottom:118px;font-size:16px}
+  .cta{left:22px;right:auto;bottom:30px;text-align:left}
+  .cta .ad{display:none}.cta .ph{font-size:52px}
+  .shop{padding:56px 14px 64px}
+  .ro{padding:30px 22px 30px;transform:rotate(-.8deg)}
+  .ro .hd{flex-direction:column;align-items:flex-start;gap:10px}.ro .hd .t{font-size:44px}.ro .hd .m{text-align:left}
+  .grid{grid-template-columns:1fr}
+  .row{font-size:16px;padding:11px 0}
+  .val{font-size:34px}
+  footer{flex-direction:column;gap:8px;padding:26px 22px}
+}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <nav>
+    <div class="name">Chapman's Body Shop<small>CELINA · WOMAN OWNED</small></div>
+    <div class="r"><span>1107 W. LOGAN ST</span><span>MON TO FRI, 8 TO 5</span></div>
+  </nav>
+  <h1><span>Straight</span><span>lines</span><span>again.</span></h1>
+  <div class="refl" id="refl"></div>
+  <p class="lede"><b>Chapman's Body Shop.</b> Body work, paint, glass and paintless dent repair for cars, trucks and specialty projects, at the same West Logan Street location for over 45 years.</p>
+  <div class="cta"><div class="ad">FREE ESTIMATES<br>INSURANCE CLAIM HELP</div><a class="ph" href="tel:+14195863639">(419) 586-3639</a></div>
+</section>
+
+<section class="shop">
+  <div class="ro">
+    <div class="hd">
+      <div class="t">Repair order</div>
+      <div class="m">CHAPMAN'S BODY SHOP<br>1107 W. LOGAN ST, CELINA</div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="row"><span class="box x"></span>Collision and body repair</div>
+        <div class="row"><span class="box x"></span>Paint and refinishing</div>
+        <div class="row"><span class="box x"></span>Paintless dent repair</div>
+        <div class="row"><span class="box x"></span>Automotive glass replacement</div>
+        <div class="row"><span class="box x"></span>Fiberglass and motorcycle repair</div>
+        <div class="row"><span class="box x"></span>Detailing</div>
+        <div class="row"><span class="box x"></span>A/C recharge</div>
+        <div class="row"><span class="box x"></span>Help with your insurance company</div>
+      </div>
+      <div>
+        <div class="lab">Estimates</div><div class="val">Free</div>
+        <div class="lab">Call</div><a class="val" href="tel:+14195863639">(419) 586-3639</a>
+        <div class="lab">Drop off</div><div class="val s">1107 W. Logan St<br>Celina</div>
+        <div class="lab">Hours</div><div class="val s">Monday to Friday<br>8 to 5</div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><span>CHAPMAN'S BODY SHOP · 1107 W. LOGAN ST, CELINA · (419) 586-3639</span><span>SAMPLE HOMEPAGE BY WADE IN MARKETING</span></footer>
+<script>
+// reflections drift a little as you scroll, like walking past a painted panel
+const r=document.getElementById('refl');
+addEventListener('scroll',()=>{r.style.transform='translateY('+(scrollY*-0.08)+'px)'},{passive:true});
+</script>
+</body>
+</html>
