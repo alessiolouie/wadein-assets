@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Avenue Salon · Celina, Ohio</title>
+<style>
+@font-face{font-family:Unb;src:url(assets/fonts/Unbounded.ttf);font-weight:200 900}
+@font-face{font-family:Ins;src:url(assets/fonts/InstrumentSans.ttf);font-weight:400 700}
+@font-face{font-family:Hand;src:url(assets/fonts/Caveat.ttf);font-weight:400 700}
+:root{--green:#1F3B34;--deep:#132621;--brass:#C9A15A;--brass2:#E7C987;--cream:#F4EEE2;--ink:#151515;--brick:#9C3B2A;--paper:#FBF7EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--deep);color:var(--cream);font-family:Ins,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+/* hero */
+#hero{height:200vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;min-height:680px;overflow:hidden;background:url(assets/tex/tile-green.jpg) 0 0/600px auto}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 40%,rgba(255,226,170,.22),transparent 55%),linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,0) 30%,rgba(0,0,0,.25));z-index:0}
+.nav{position:absolute;left:56px;right:56px;top:30px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+.wm{font-family:Unb;font-weight:600;font-size:17px;letter-spacing:.32em;line-height:1.35;color:var(--cream)}
+.wm span{display:block}
+.plate{position:relative;display:inline-block;padding:13px 30px 12px;background:linear-gradient(160deg,#F0D79C,#C9A15A 45%,#9D7A3C 75%,#D9B977);color:#2a1e0c;font-family:Unb;font-weight:600;font-size:15px;letter-spacing:.08em;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d8,#8a6a32);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.plate::before{left:10px}.plate::after{right:10px}
+.copy{position:absolute;left:56px;top:190px;z-index:5;width:640px}
+h1{font-family:Unb;font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;color:var(--cream);text-shadow:0 4px 18px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:var(--brass2)}
+.addr1{margin-top:28px;font-size:19px;letter-spacing:.04em;color:rgba(244,238,226,.9)}
+/* mirror */
+.mirror{position:absolute;right:120px;bottom:132px;width:500px;height:660px;z-index:3}
+.frame{position:absolute;inset:0;border-radius:250px 250px 10px 10px;background:linear-gradient(135deg,#2b2b2b,#0c0c0c 40%,#262626 70%,#0a0a0a);box-shadow:0 40px 60px -20px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.06)}
+.glass{position:absolute;inset:34px;border-radius:216px 216px 4px 4px;overflow:hidden;background:#9fb4c4}
+.glass .ref{position:absolute;inset:-4%;background:url(assets/img/storefront.jpg) 44% 50%/auto 100%;filter:saturate(.85) brightness(.92) contrast(1.02);transform-origin:50% 60%}
+.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 42%,rgba(255,255,255,0) 52%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.18));background-size:260% 100%,100% 100%;background-position:var(--gl,90%) 0,0 0;background-repeat:no-repeat}
+.bulb{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#fff3d0 35%,#f2cf86 70%,#c9953e);border:5px solid #1c1c1c;background-clip:padding-box;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 22px 8px rgba(255,214,140,.6),0 0 60px 18px rgba(255,200,120,.25);z-index:4}
+/* counter */
+.counter{position:absolute;left:0;right:0;bottom:0;height:150px;background:url(assets/tex/counter.jpg) center/1600px auto;z-index:4;box-shadow:0 -10px 24px rgba(0,0,0,.35)}
+.counter::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(#6b4630,#3d2618);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.tools{position:absolute;left:0;right:0;bottom:44px;height:120px;z-index:5;pointer-events:none}
+.shears{position:absolute;right:560px;bottom:4px;width:300px;height:120px}
+.comb{position:absolute;right:140px;bottom:30px;width:280px;height:40px;transform:rotate(-4deg)}
+.bottle{position:absolute;right:880px;bottom:8px;width:70px;height:170px}
+.cnote{position:absolute;left:56px;bottom:22px;z-index:6;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,238,226,.7)}
+/* book */
+#book{position:relative;background:url(assets/tex/counter.jpg) center/1600px auto;padding:110px 56px 120px}
+#book::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 30%,rgba(0,0,0,.3))}
+.spread{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;transform:rotate(-1deg);filter:drop-shadow(0 34px 30px rgba(0,0,0,.55))}
+.page{position:relative;background:var(--paper);color:var(--ink);padding:64px 64px 56px;min-height:560px;background-image:repeating-linear-gradient(180deg,transparent 0 47px,rgba(70,110,150,.28) 47px 48px);background-position:0 120px}
+.page.l{border-radius:8px 0 0 8px;box-shadow:inset -30px 0 40px -30px rgba(0,0,0,.35)}
+.page.r{border-radius:0 8px 8px 0;box-shadow:inset 30px 0 40px -30px rgba(0,0,0,.35)}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:84px;width:2px;background:rgba(190,60,60,.35)}
+.page.r::before{left:auto;right:84px}
+.page h2{font-family:Unb;font-weight:800;font-size:46px;letter-spacing:-.01em;text-transform:uppercase;color:var(--green);height:72px}
+.svc{list-style:none;margin-top:0}
+.svc li{font-family:Hand;font-weight:700;font-size:56px;line-height:96px;color:#1d2f5a;padding-left:40px}
+.note{font-family:Hand;font-size:30px;color:var(--brick);padding-left:40px;line-height:48px;margin-top:0}
+.hrs{list-style:none}
+.hrs li{display:flex;justify-content:space-between;font-family:Hand;font-weight:600;font-size:34px;line-height:48px;color:#1d2f5a;padding-right:40px}
+.hrs li span:first-child{font-family:Ins;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);line-height:48px}
+.hrs li.x span:last-child{color:rgba(29,47,90,.55)}
+.ribbon{position:absolute;left:50%;top:-14px;width:22px;height:640px;margin-left:-11px;background:linear-gradient(90deg,#7d2a1d,var(--brick) 50%,#7d2a1d);clip-path:polygon(0 0,100% 0,100% 100%,50% 94%,0 100%);z-index:3;opacity:.95}
+/* visit */
+#visit{display:grid;grid-template-columns:1.15fr 1fr;min-height:640px;background:url(assets/tex/tile-green.jpg) 0 0/600px auto}
+.photo{background:url(assets/img/storefront.jpg) 80% 62%/190% auto;min-height:560px;position:relative}
+.photo span{position:absolute;left:20px;bottom:16px;font-size:12px;letter-spacing:.08em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.info{padding:90px 64px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(10,20,17,.55),rgba(10,20,17,.3))}
+.info h2{font-family:Unb;font-weight:800;font-size:70px;line-height:1;text-transform:uppercase}
+.info .ad{font-size:24px;margin-top:22px;line-height:1.4}
+.info .ph{display:inline-block;margin-top:34px;font-family:Unb;font-weight:700;font-size:44px;color:var(--brass2);border-bottom:3px solid var(--brass)}
+.info .lk{display:flex;gap:28px;margin-top:30px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.info .lk a{border-bottom:1px solid rgba(244,238,226,.6);padding-bottom:3px}
+footer{display:flex;justify-content:space-between;align-items:center;padding:28px 56px;background:var(--deep);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,238,226,.7)}
+footer .wm{font-size:13px}
+.static #hero{height:auto}.static .stage{position:relative;height:900px}
+@media (max-width:760px){
+ .stage{min-height:0}
+ .nav{left:20px;right:20px;top:20px}
+ .wm{font-size:12px;letter-spacing:.26em}
+ .plate{padding:10px 22px 9px;font-size:11px}
+ .plate::before{left:7px}.plate::after{right:7px}
+ .copy{left:20px;right:20px;top:92px;width:auto}
+ h1{font-size:33px}
+ .addr1{font-size:15px;margin-top:14px}
+ .mirror{left:50%;right:auto;width:290px;height:390px;margin-left:-145px;bottom:118px}
+ .frame{border-radius:145px 145px 8px 8px}
+ .glass{inset:22px;border-radius:123px 123px 3px 3px}
+ .bulb{width:18px;height:18px;margin:-9px 0 0 -9px;border-width:3px}
+ .counter{height:124px}
+ .tools{bottom:38px}
+ .shears{right:auto;left:12px;width:180px;height:72px;bottom:6px}
+ .comb{right:16px;width:150px;height:22px;bottom:30px}
+ .bottle{display:none}
+ .cnote{left:20px;right:20px;bottom:14px;font-size:9.5px}
+ #book{padding:64px 16px 70px}
+ .spread{grid-template-columns:1fr;transform:none}
+ .page{padding:40px 26px 36px;min-height:0}
+ .page.l{border-radius:8px 8px 0 0;box-shadow:inset 0 -30px 40px -30px rgba(0,0,0,.35)}
+ .page.r{border-radius:0 0 8px 8px;box-shadow:inset 0 30px 40px -30px rgba(0,0,0,.35)}
+ .page::before{left:22px}.page.r::before{left:22px;right:auto}
+ .page h2{font-size:30px;height:60px}
+ .page{background-position:0 100px}
+ .svc li{font-size:42px;line-height:72px;padding-left:22px}
+ .note{font-size:24px;padding-left:22px}
+ .hrs li{font-size:25px;padding-right:0;padding-left:22px;line-height:48px}
+ .hrs li span:first-child{font-size:12px}
+ .ribbon{display:none}
+ #visit{grid-template-columns:1fr}
+ .photo{min-height:300px;background-size:auto 150%}
+ .info{padding:50px 20px 60px}
+ .info h2{font-size:44px}.info .ad{font-size:19px}.info .ph{font-size:30px}
+ .info .lk{flex-wrap:wrap;gap:18px;font-size:12px}
+ footer{flex-direction:column;gap:10px;text-align:center;padding:26px 20px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<section id="hero"><div class="stage">
+ <nav class="nav"><a class="wm" href="#"><span>NEW AVENUE</span><span>SALON</span></a><a class="plate" href="tel:+14195862424">Call 419-586-2424</a></nav>
+ <div class="copy">
+  <h1>Walk in welcome.<br><em>Leave beautiful.</em></h1>
+  <p class="addr1">324 E Market St · Celina, Ohio</p>
+ </div>
+ <div class="mirror" id="mirror"><div class="frame"></div><div class="glass" id="glass"><div class="ref" id="ref"></div></div></div>
+ <div class="counter"></div>
+ <div class="tools">
+  <svg class="bottle" viewBox="0 0 70 170"><defs><linearGradient id="bt" x1="0" x2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset=".45" stop-color="#4a4a4a"/><stop offset="1" stop-color="#111"/></linearGradient></defs><rect x="12" y="62" width="46" height="106" rx="12" fill="url(#bt)"/><rect x="22" y="40" width="26" height="24" rx="3" fill="#2a2a2a"/><path d="M22 40 L22 22 L58 18 L60 28 L48 30 L48 40 Z" fill="#C9A15A"/><rect x="18" y="74" width="5" height="80" rx="2.5" fill="rgba(255,255,255,.18)"/></svg>
+  <svg class="shears" viewBox="0 0 300 120" id="shears">
+   <defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#a9b0b8"/><stop offset="1" stop-color="#6c737b"/></linearGradient></defs>
+   <g id="bladeA" style="transform-origin:150px 60px"><path d="M150 54 L292 50 Q296 54 290 58 L150 66 Z" fill="url(#st)"/><path d="M150 60 Q110 64 96 78" stroke="#2a2a2a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="76" cy="88" r="22" fill="none" stroke="#2a2a2a" stroke-width="9"/></g>
+   <g id="bladeB" style="transform-origin:150px 60px"><path d="M150 54 L290 62 Q294 66 288 68 L150 66 Z" fill="url(#st)"/><path d="M150 60 Q110 54 96 40" stroke="#2a2a2a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="76" cy="32" r="22" fill="none" stroke="#2a2a2a" stroke-width="9"/></g>
+   <circle cx="150" cy="60" r="7" fill="#C9A15A" stroke="#6b5326" stroke-width="2"/>
+  </svg>
+  <svg class="comb" viewBox="0 0 280 40"><defs><pattern id="teeth" width="7" height="40" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="4" height="40" fill="#1a1a1a"/></pattern></defs><rect x="0" y="0" width="280" height="12" rx="6" fill="#1a1a1a"/><rect x="8" y="10" width="264" height="26" fill="url(#teeth)"/><rect x="4" y="2" width="270" height="3" rx="1.5" fill="rgba(255,255,255,.15)"/></svg>
+ </div>
+ <div class="cnote">Concept mockup by Wade In Marketing</div>
+</div></section>
+
+<section id="book">
+ <div class="spread">
+  <div class="ribbon"></div>
+  <div class="page l">
+   <h2>Services</h2>
+   <ul class="svc"><li>Haircuts</li><li>Color</li><li>Styling</li></ul>
+   <p class="note">Call 419-586-2424 for prices and appointments.</p>
+  </div>
+  <div class="page r">
+   <h2>Hours</h2>
+   <ul class="hrs" id="hrs"></ul>
+   <p class="note" style="padding-left:0">Listed hours. Call to confirm.</p>
+  </div>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="photo" role="img" aria-label="The front door of New Avenue Salon"></div>
+ <div class="info">
+  <h2>324 E Market St</h2>
+  <p class="ad">Celina, Ohio</p>
+  <a class="ph" href="tel:+14195862424">419-586-2424</a>
+  <div class="lk"><a href="https://www.google.com/maps/search/?api=1&query=324+E+Market+St+Celina+OH">Directions</a><a href="mailto:newavenuesalon@gmail.com">Email</a><a href="https://www.facebook.com/profile.php?id=100063694924812">Facebook</a></div>
+ </div>
+</section>
+<footer><span class="wm">NEW AVENUE SALON</span><span>Concept mockup by Wade In Marketing · not a live site</span></footer>
+
+<script>
+const q=new URLSearchParams(location.search),frozen=q.has('static');
+if(frozen)document.documentElement.classList.add('static');
+const H=[['Mon','Closed',1],['Tue','10 am to 8 pm'],['Wed','10 am to 8 pm'],['Thu','10 am to 8 pm'],['Fri','9 am to 4:30 pm'],['Sat','9 am to 2 pm'],['Sun','Closed',1]];
+document.getElementById('hrs').innerHTML=H.map(h=>`<li class="${h[2]?'x':''}"><span>${h[0]}</span><span>${h[1]}</span></li>`).join('');
+/* bulbs around the arched mirror */
+const m=document.getElementById('mirror');
+function bulbs(){m.querySelectorAll('.bulb').forEach(b=>b.remove());
+ const W=m.offsetWidth,Hh=m.offsetHeight,inset=W<400?11:17,R=W/2-inset,cx=W/2,cy=W/2;
+ const pts=[];const na=9;for(let i=0;i<na;i++){const a=Math.PI+Math.PI*i/(na-1);pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}
+ const ns=W<400?2:3;for(let i=1;i<=ns;i++){const y=cy+(Hh-cy-inset-10)*i/ns;pts.push([inset,y]);pts.push([W-inset,y])}
+ pts.forEach(p=>{const b=document.createElement('div');b.className='bulb';b.style.left=p[0]+'px';b.style.top=p[1]+'px';m.appendChild(b)})}
+bulbs();addEventListener('resize',bulbs);
+const ref=document.getElementById('ref'),glass=document.getElementById('glass'),A=document.getElementById('bladeA'),B=document.getElementById('bladeB');
+function hp(){const h=document.getElementById('hero');const s=h.offsetHeight-innerHeight;return s>0?Math.min(1,Math.max(0,-h.getBoundingClientRect().top/s)):1}
+function onScroll(){const p=frozen?0:hp();
+ ref.style.transform=`scale(${1+p*.08})`;
+ glass.style.setProperty('--gl',(95-110*p)+'%');
+ const o=10+16*Math.sin(p*Math.PI*3)**2;A.style.transform=`rotate(${-o/2}deg)`;B.style.transform=`rotate(${o/2}deg)`}
+onScroll();addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+</script>
+</body>
+</html>

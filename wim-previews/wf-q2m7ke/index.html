@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Westy's Signature Flooring · 11 W 2nd St, New Bremen, Ohio</title>
+<meta name="description" content="Westy's Signature Flooring, 11 W 2nd St, New Bremen, Ohio. Flooring and carpet sales and installation. Call 419-629-2233.">
+<style>
+@font-face{font-family:Slab;src:url(assets/fonts/AlfaSlabOne.ttf)}
+@font-face{font-family:Script;src:url(assets/fonts/Kaushan.ttf)}
+@font-face{font-family:Shoulders;src:url(assets/fonts/BigShoulders.ttf);font-weight:100 900}
+@font-face{font-family:Mono;src:url(assets/fonts/DMMono.ttf)}
+@font-face{font-family:Mono;src:url(assets/fonts/DMMono-Medium.ttf);font-weight:500}
+@font-face{font-family:Brico;src:url(assets/fonts/Bricolage.ttf);font-weight:200 800}
+:root{--navy:#1D2B4C;--red:#C4212F;--plaster:#F1EADE;--tape:#F2C230;--chalk:#3F86CF;--ink:#1A1F2B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Brico,sans-serif;color:var(--ink);background:var(--plaster);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:Mono,monospace}
+/* wordmark (code-made, after their red caps + navy script) */
+.wm{display:inline-flex;flex-direction:column;line-height:1}
+.wm .w{font-family:Slab;color:var(--red);font-size:40px;letter-spacing:.01em}
+.wm .s{font-family:Script;color:var(--navy);font-size:21px;margin:-2px 0 0 26px}
+/* ---------- hero ---------- */
+#hero{height:280vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;min-height:680px;overflow:hidden;background:#cbbd9f}
+.wall{position:absolute;left:0;right:0;top:0;height:50%;background:url(assets/tex/wall.jpg) center/cover;z-index:2}
+.wall::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:26px;background:linear-gradient(#fbf8f2,#e9e2d6 70%,#cfc6b6);box-shadow:0 6px 10px rgba(40,30,20,.28)}
+.nav{position:absolute;left:56px;right:56px;top:28px;display:flex;align-items:flex-start;justify-content:space-between;z-index:5}
+.nav .r{text-align:right;font-family:Mono;font-size:14px;line-height:1.7;color:var(--navy)}
+.nav .r a{font-family:Slab;font-size:26px;color:var(--navy);border-bottom:3px solid var(--red)}
+.copy{position:absolute;left:56px;top:168px;z-index:5;max-width:940px}
+h1{font-family:Shoulders;font-weight:900;text-transform:uppercase;white-space:nowrap;font-size:108px;line-height:.86;letter-spacing:-.005em;color:var(--navy)}
+h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:20px;line-height:1.45;margin-top:18px;max-width:640px}
+.floor{position:absolute;left:0;right:0;top:50%;bottom:0;perspective:1000px;perspective-origin:50% 0;overflow:hidden;z-index:1}
+.plane{position:absolute;left:50%;bottom:0;width:4400px;height:1680px;margin-left:-2200px;transform-origin:50% 100%;transform:rotateX(68deg) scale(.62);background:url(assets/tex/subfloor.jpg)}
+.row{position:absolute;left:0;width:100%;height:140px;background-image:url(assets/tex/oak-floor.jpg);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;box-shadow:0 3px 0 rgba(60,40,20,.35)}
+.row.off{transform:translateZ(50px) translateY(30px);opacity:0}
+.blade{position:absolute;left:1640px;top:0;width:46px;background:linear-gradient(90deg,#c99a10,var(--tape) 12%,#f7d55c 50%,var(--tape) 88%,#c99a10);z-index:3;overflow:hidden}
+.blade i{position:absolute;left:0;height:2px;background:#111;width:18px}
+.blade i.f{width:30px;height:3px}
+.blade b{position:absolute;left:32%;font-family:Mono;font-size:15px;color:#111;transform:rotate(-90deg);transform-origin:0 0;font-weight:500}
+.case{position:absolute;left:1590px;width:150px;height:150px;border-radius:26px;background:radial-gradient(circle at 50% 50%,#2b2f38 0 34%,transparent 35%),radial-gradient(circle at 35% 30%,#e04050,var(--red) 50%,#8e1220);box-shadow:0 22px 20px -10px rgba(0,0,0,.45);z-index:4}
+.case::after{content:"WESTY'S";position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:Slab;font-size:15px;color:#fff;letter-spacing:.06em}
+.mini{position:absolute;right:56px;top:112px;width:470px;height:250px;z-index:4}
+.mini .mrod{position:absolute;left:0;right:0;top:0;height:10px;border-radius:5px;background:linear-gradient(#f4f6f8,#9aa3ad 55%,#5d6670);box-shadow:0 5px 8px rgba(0,0,0,.3)}
+.mini .mb{position:absolute;top:22px;width:98px;height:200px;background-size:cover;box-shadow:0 14px 16px -8px rgba(0,0,0,.45);transform-origin:50% -18px;animation:sway 5s ease-in-out infinite}
+.mini .mb::before{content:"";position:absolute;left:50%;top:-22px;width:18px;height:24px;margin-left:-9px;border:3px solid #9aa3ad;border-bottom:none;border-radius:10px 10px 0 0}
+.mini .mb::after{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:#fbf8f1;border-bottom:1px solid #d7cfbf}
+.mini .mb span{position:absolute;left:6px;top:7px;z-index:2;font-family:Slab;font-size:11px;color:var(--red)}
+.mini .mb:nth-child(3){animation-delay:-1.2s}.mini .mb:nth-child(4){animation-delay:-2.6s}.mini .mb:nth-child(5){animation-delay:-3.7s}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 0 38%,rgba(255,244,220,.0) 40%,rgba(255,248,236,.24) 46%,rgba(255,252,244,.34) 50%,rgba(255,248,236,.24) 54%,rgba(255,244,220,0) 60%,transparent 62%);background-size:220% 100%;background-repeat:no-repeat;mix-blend-mode:overlay}
+.cnote{position:absolute;left:56px;bottom:22px;z-index:6;font-family:Mono;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+/* ---------- rack ---------- */
+#rack{position:relative;background:linear-gradient(180deg,#22325a,var(--navy));color:#fff;padding:90px 56px 110px;overflow:hidden}
+#rack::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 120px)}
+.rhead{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.rhead h2{font-family:Shoulders;font-weight:900;font-size:120px;line-height:.85;text-transform:uppercase}
+.rhead h2 em{font-style:normal;color:var(--tape)}
+.rhead q{display:block;font-family:Script;font-size:38px;line-height:1.25;color:#fff;quotes:"\201C" "\201D"}
+.rhead .att{font-family:Mono;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:14px}
+.rod{position:relative;height:16px;border-radius:8px;background:linear-gradient(#f4f6f8,#9aa3ad 55%,#5d6670);box-shadow:0 8px 14px rgba(0,0,0,.45);margin:0 -20px}
+.boards{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:-8px}
+.bd{position:relative;perspective:1400px;cursor:pointer}
+.hook{position:absolute;left:50%;top:-6px;width:34px;height:46px;margin-left:-17px;border:5px solid #b9c0c8;border-bottom:none;border-radius:18px 18px 0 0;z-index:3}
+.swing{transform-origin:50% 0;transition:transform .9s cubic-bezier(.2,1.4,.4,1)}
+.flip{position:relative;height:520px;margin-top:36px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.bd.open .flip{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px;box-shadow:0 26px 30px -16px rgba(0,0,0,.6);overflow:hidden}
+.face{background-size:cover;background-position:center}
+.face::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#fff,#f3efe6);border-bottom:2px solid #d7cfbf}
+.lbl{position:absolute;left:18px;right:18px;top:14px;color:var(--ink);z-index:2}
+.lbl .t{display:flex;justify-content:space-between;align-items:baseline}
+.lbl .t .w{font-family:Slab;color:var(--red);font-size:17px}
+.lbl .t .n{font-family:Mono;font-size:12px;letter-spacing:.1em}
+.lbl .h{font-family:Shoulders;font-weight:900;font-size:46px;line-height:.95;text-transform:uppercase;color:var(--navy);margin-top:6px}
+.face .edge{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(0,0,0,.25)}
+.back{transform:rotateY(180deg);background:#b89a6e;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 5px);color:#2b1e10;padding:30px 24px;display:flex;flex-direction:column}
+.back .h{font-family:Shoulders;font-weight:900;font-size:44px;text-transform:uppercase;line-height:.95}
+.back p{font-size:20px;line-height:1.45;margin-top:16px}
+.back .stamp{margin-top:auto;font-family:Mono;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-top:2px dashed rgba(43,30,16,.5);padding-top:12px}
+.carpet .face{background-color:#5c687a}
+.carpet .face::after{content:"";position:absolute;inset:120px 0 0 0;border:7px solid #3e4756;border-top:none}
+.rnote{position:relative;margin-top:34px;font-family:Mono;font-size:14px;letter-spacing:.06em;opacity:.8;display:flex;justify-content:space-between;gap:30px}
+/* ---------- install ---------- */
+#install{position:relative;background:url(assets/tex/walnut-board.jpg) 0 0/640px auto;padding:170px 56px 170px;overflow:hidden;display:flex;justify-content:center}
+#install::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.25),rgba(20,12,6,.05) 40%,rgba(20,12,6,.3))}
+.chalk{position:absolute;left:0;right:0;top:64px;height:40px;z-index:1}
+.chalk path{fill:none;stroke:var(--chalk);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(120,180,240,.7))}
+.paper{position:relative;z-index:2;background:#fbf8f1;max-width:1100px;padding:56px 64px 50px;box-shadow:0 30px 40px -20px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
+.paper::before,.paper::after{content:"";position:absolute;top:-16px;width:130px;height:36px;background:rgba(236,224,180,.85);box-shadow:0 2px 3px rgba(0,0,0,.15)}
+.paper::before{left:40px;transform:rotate(-4deg)}.paper::after{right:40px;transform:rotate(5deg)}
+.paper .k{font-family:Mono;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.paper blockquote{font-family:Shoulders;font-weight:900;font-size:76px;line-height:.92;text-transform:uppercase;color:var(--navy);margin-top:14px}
+.paper .src{font-family:Mono;font-size:13px;margin-top:18px;opacity:.75}
+/* ---------- visit ---------- */
+#visit{position:relative;overflow:hidden;background:url(assets/tex/carpet-wide.jpg) center/700px auto;color:#fff;padding:110px 56px 110px;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center}
+#visit::after{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(#11182a,transparent)}
+.addr .k{font-family:Mono;font-size:14px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.addr h2{font-family:Shoulders;font-weight:900;font-size:128px;line-height:.85;text-transform:uppercase;margin-top:16px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.addr .ph{display:inline-block;font-family:Slab;font-size:64px;color:var(--tape);margin-top:28px;border-bottom:4px solid var(--tape);line-height:1.1}
+.addr .lk{display:flex;gap:30px;margin-top:30px;font-family:Mono;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.addr .lk a{border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:3px}
+.tagwrap{position:relative;padding-top:70px;display:flex;justify-content:center}
+.string{position:absolute;top:0;left:50%;width:2px;height:96px;background:#d9d2c3;transform:rotate(8deg);transform-origin:top}
+.tag{position:relative;width:440px;background:#fbf8f1;color:var(--ink);padding:56px 34px 28px;border-radius:6px 6px 6px 6px;clip-path:polygon(18% 0,82% 0,100% 9%,100% 100%,0 100%,0 9%);box-shadow:0 24px 30px -14px rgba(0,0,0,.6);transform:rotate(-3deg);transform-origin:50% 0}
+.tag::before{content:"";position:absolute;left:50%;top:18px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#3b4558;box-shadow:inset 0 0 0 4px #d9d2c3}
+.tag .k{font-family:Slab;color:var(--red);font-size:26px;text-align:center}
+.tag .sub{font-family:Script;color:var(--navy);font-size:20px;text-align:center;margin-top:-2px}
+.tag ul{list-style:none;margin-top:22px;border-top:2px solid var(--ink)}
+.tag li{display:flex;justify-content:space-between;font-family:Mono;font-size:16px;padding:9px 0;border-bottom:1px dashed rgba(26,31,43,.35)}
+.tag li.today{color:var(--red);font-weight:500}
+.tag .fn{font-family:Mono;font-size:12px;margin-top:14px;line-height:1.5;opacity:.75}
+footer{display:flex;justify-content:space-between;align-items:center;padding:30px 56px;background:url(assets/tex/wall.jpg) center/cover;font-family:Mono;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+footer .wm .w{font-size:30px}footer .wm .s{font-size:16px;margin-left:20px;text-transform:none;letter-spacing:0}
+.static #hero{height:auto}.static .stage{position:relative;height:900px}
+/* ---------- phone ---------- */
+@media (max-width:760px){
+ .stage{min-height:0}
+ .nav{left:20px;right:20px;top:18px}.nav .r{display:none}
+ .wm .w{font-size:30px}.wm .s{font-size:16px;margin-left:18px}
+ .copy{left:20px;right:20px;top:96px}
+ h1{font-size:46px}
+ .lede{font-size:16px;margin-top:12px}
+ .wall{height:58%}
+ .floor{top:58%}
+ .plane{transform:rotateX(68deg) scale(.56)}
+ .blade{left:1960px}.case{left:1910px}
+ .mini{right:auto;left:22px;top:250px;transform:scale(.7);transform-origin:0 0}
+ .cnote{left:20px;right:20px;bottom:14px;font-size:9.5px}
+ #rack{padding:64px 20px 70px}
+ .rhead{grid-template-columns:1fr;gap:20px;margin-bottom:40px}
+ .rhead h2{font-size:66px}.rhead q{font-size:26px}
+ .boards{grid-template-columns:1fr 1fr;gap:16px;row-gap:26px}
+ .rod{margin:0 -6px}
+ .flip{height:300px;margin-top:30px}
+ .face::before{height:84px}
+ .carpet .face::after{inset:84px 0 0 0;border-width:5px}
+ .lbl{left:10px;right:10px;top:9px}.lbl .t .w{font-size:12px}.lbl .t .n{font-size:9px}.lbl .h{font-size:27px}
+ .back{padding:18px 14px}.back .h{font-size:26px}.back p{font-size:14px}.back .stamp{font-size:9.5px}
+ .rnote{flex-direction:column;gap:6px;font-size:12px}
+ .boards .bd:nth-child(3){grid-row:auto}
+ #install{padding:100px 20px 110px}
+ .paper{padding:34px 22px 26px}.paper blockquote{font-size:40px}
+ #visit{grid-template-columns:1fr;padding:70px 20px;gap:30px}
+ .addr h2{font-size:64px}.addr .ph{font-size:38px}.addr .lk{flex-wrap:wrap;gap:16px;font-size:12px}
+ .tag{width:100%;max-width:350px;padding:52px 22px 22px}.tag li{font-size:14px}
+ footer{flex-direction:column;gap:12px;padding:26px 20px;text-align:center;font-size:10px}
+}
+</style>
+</head>
+<body>
+<section id="hero"><div class="stage">
+ <div class="wall"></div>
+ <div class="floor"><div class="plane" id="plane"><div class="blade" id="blade"></div><div class="case" id="case"></div></div><div class="sheen" id="sheen"></div></div>
+ <nav class="nav">
+  <a class="wm" href="#"><span class="w">WESTY'S</span><span class="s">Signature Flooring</span></a>
+  <div class="r">11 W 2nd St · New Bremen, Ohio<br><a href="tel:+14196292233">419-629-2233</a></div>
+ </nav>
+ <div class="copy">
+  <h1>Picked on 2nd St.<br><em>Laid in your home.</em></h1>
+ </div>
+ <div class="mini"><div class="mrod"></div><div class="mb" style="left:10px;background-image:url(assets/tex/oak-board.jpg)"><span>WESTY'S</span></div><div class="mb" style="left:128px;background-image:url(assets/tex/tile-board.jpg)"><span>WESTY'S</span></div><div class="mb" style="left:246px;background-image:url(assets/tex/carpet-board.jpg);background-color:#5c687a"><span>WESTY'S</span></div><div class="mb" style="left:364px;background-image:url(assets/tex/ash-board.jpg)"><span>WESTY'S</span></div></div>
+ <div class="cnote">Concept mockup by Wade In Marketing</div>
+</div></section>
+
+<section id="rack">
+ <div class="rhead">
+  <h2>Pull a board<br><em>off the rack.</em></h2>
+  <div><q>Flooring to match all imaginations and budgets.</q><div class="att">Westy's, on their business profile</div></div>
+ </div>
+ <div class="rod"></div>
+ <div class="boards" id="boards"></div>
+ <div class="rnote"><span>Tap a board to turn it over.</span><span>Board finishes are illustrations. Come see the real samples at 11 W 2nd St.</span></div>
+</section>
+
+<section id="install">
+ <svg class="chalk" viewBox="0 0 1440 40" preserveAspectRatio="none"><path id="chalk" d="M0 20 Q720 20 1440 20"/></svg>
+ <div class="paper">
+  <div class="k">Who lays your floor</div>
+  <blockquote>"We have flooring installers that work exclusively for us."</blockquote>
+  <div class="src">Westy's, in their own business description on a public listing. The same listing says in business since 1993.</div>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="addr">
+  <div class="k">Stop in · New Bremen</div>
+  <h2>11 W 2nd St<br>New Bremen</h2><div class="k" style="margin-top:14px">Ohio 45869</div>
+  <a class="ph" href="tel:+14196292233">419-629-2233</a>
+  <div class="lk"><a href="https://www.google.com/maps/search/?api=1&query=11+W+2nd+St+New+Bremen+OH+45869">Directions</a><a href="mailto:westyssignatureflooring@nktelco.net">Email the store</a><a href="https://www.facebook.com/westysflooring">Facebook</a></div>
+ </div>
+ <div class="tagwrap"><div class="string"></div>
+  <div class="tag"><div class="k">WESTY'S</div><div class="sub">Store hours</div><ul id="hours"></ul><div class="fn">Hours as listed publicly. Friday listings disagree, so call to confirm.</div></div>
+ </div>
+</section>
+<footer><span class="wm"><span class="w">WESTY'S</span><span class="s">Signature Flooring</span></span><span>Concept mockup by Wade In Marketing · not a live site</span></footer>
+
+<script>
+const q=new URLSearchParams(location.search),frozen=q.has('static');
+if(frozen)document.documentElement.classList.add('static');
+/* floor rows, laid from the wall toward you */
+const plane=document.getElementById('plane'),N=12,RH=140,rows=[];
+for(let i=0;i<N;i++){const r=document.createElement('div');r.className='row off';r.style.top=(i*RH)+'px';r.style.backgroundPosition=`0 ${-i*RH}px`;plane.appendChild(r);rows.push(r)}
+const blade=document.getElementById('blade'),cs=document.getElementById('case'),sheen=document.getElementById('sheen');
+// tape ticks: 1 inch = 140px/5.5in plank face (design scale)
+const PXIN=140/5.5;let tk='';for(let inch=0;inch<=N*5.5+2;inch++){const y=inch*PXIN;tk+=`<i class="${inch%12===0?'f':''}" style="top:${y}px"></i>`;if(inch%12===0&&inch)tk+=`<b style="top:${y+40}px">${inch/12} FT</b>`}
+blade.innerHTML=tk;
+rows.forEach(r=>r.classList.remove('off'));const FULL=N*RH-40;
+function lay(p){const v=Math.min(1,p/.7),e=1-Math.pow(1-v,3);
+ const len=Math.round(FULL*(.42+.58*e));blade.style.height=len+'px';cs.style.top=(len-30)+'px';
+ sheen.style.backgroundPosition=`${110-120*Math.min(1,p/.9)}% 0`}
+function hp(){const h=document.getElementById('hero');const s=h.offsetHeight-innerHeight;return s>0?Math.min(1,Math.max(0,-h.getBoundingClientRect().top/s)):1}
+/* boards */
+const B=[['oak-board.jpg','In stock','Flooring kept on hand at the store on 2nd Street. Ask what is in today.','',''],
+ ['tile-board.jpg','Specialty order','Not on the rack? Westy\'s can order it in for you.','',''],
+ ['carpet-board.jpg','Carpet','Carpet, sold and installed by Westy\'s.','carpet',''],
+ ['ash-board.jpg','Cash & carry','Pay at the counter and take it home.','','']];
+const bw=document.getElementById('boards');
+B.forEach((b,i)=>{const d=document.createElement('div');d.className='bd '+b[3];d.innerHTML=`<div class="hook"></div><div class="swing"><div class="flip"><div class="face" style="background-image:url(assets/tex/${b[0]})"><div class="lbl"><div class="t"><span class="w">WESTY'S</span><span class="n">BOARD NO. ${String(i+1).padStart(2,'0')}</span></div><div class="h">${b[1]}</div></div><div class="edge"></div></div><div class="back"><div class="h">${b[1]}</div><p>${b[2]}</p><div class="stamp">Westy's · 11 W 2nd St · New Bremen</div></div></div></div>`;d.addEventListener('click',()=>d.classList.toggle('open'));bw.appendChild(d)});
+const swings=[...document.querySelectorAll('.swing')];
+/* chalk line + tape in install */
+const chalk=document.getElementById('chalk');
+function onScroll(){
+ if(!frozen)lay(hp());
+ swings.forEach((s,i)=>{const r=s.getBoundingClientRect();const v=frozen?1:Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.5)-i*.08));s.style.transform=`rotateX(${(1-v)*-28}deg) rotateZ(${(1-v)*(i%2?3:-3)}deg)`});
+ const ir=document.getElementById('install').getBoundingClientRect();const v=frozen?1:Math.min(1,Math.max(0,(innerHeight-ir.top)/(innerHeight*.8)));
+ const sag=(1-v)*26;chalk.setAttribute('d',`M0 20 Q720 ${20+sag} 1440 20`)}
+if(frozen){lay(1)}
+onScroll();addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);
+/* hours tag */
+const H=[['Mon','10 am to 5 pm'],['Tue','10 am to 6 pm'],['Wed','10 am to 3 pm'],['Thu','10 am to 5 pm'],['Fri','Call to confirm'],['Sat','10 am to 1 pm'],['Sun','Closed']];
+const ny=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));const di=(ny.getDay()+6)%7;
+document.getElementById('hours').innerHTML=H.map((h,i)=>`<li class="${i===di?'today':''}"><span>${h[0]}</span><span>${h[1]}</span></li>`).join('');
+</script>
+</body>
+</html>

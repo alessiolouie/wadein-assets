@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Southside Restaurant/Spirits, Coldwater OH</title>
+<style>
+@font-face{font-family:Alfa;src:url(assets/fonts/AlfaSlabOne-Regular.ttf)}
+@font-face{font-family:Tail;src:url(assets/fonts/Yellowtail-Regular.ttf)}
+@font-face{font-family:Work;src:url(assets/fonts/WorkSans-VF.ttf);font-weight:300 800}
+@font-face{font-family:Oswald;src:url(assets/fonts/Oswald-VariableFont_wght.ttf);font-weight:200 700}
+@font-face{font-family:Lora;src:url(assets/fonts/Lora-VariableFont_wght.ttf);font-weight:400 700}
+@font-face{font-family:Lora;src:url(assets/fonts/Lora-Italic-VariableFont_wght.ttf);font-style:italic;font-weight:400 700}
+:root{--or:#e2581f;--ch:#17130f;--cr:#f4ecdc;--ink:#231c16}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ch);color:var(--cr);font-family:Work,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.disp{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+
+/* hero: their own photo of Kristine's Racks on the picnic table */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#8d8a84}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 62%;transform:scale(calc(1 + var(--h,0)*.07)) translateY(calc(var(--h,0)*-30px))}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:
+ linear-gradient(180deg,rgba(14,11,8,.78) 0%,rgba(14,11,8,.52) 22%,rgba(14,11,8,.08) 38%,rgba(14,11,8,0) 60%,rgba(14,11,8,.25) 82%,rgba(14,11,8,.82) 100%)}
+.nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 64px}
+.nav img{width:136px;height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.nav .call{font-family:Work,sans-serif;font-weight:700;font-size:21px;letter-spacing:.14em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+/* headline lockup: script accent + slab sign word + the year as the feature */
+.hero h1{position:absolute;z-index:3;left:64px;top:100px;font-weight:400;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.5);display:grid;grid-template-columns:auto auto;column-gap:26px;align-items:end}
+.hero h1 .s{grid-column:1;font-family:Tail,cursive;font-size:62px;line-height:.8;color:#e35620;margin:0 0 0 4px;transform:rotate(-4deg);transform-origin:0 100%}
+.hero h1 .w{grid-column:1;font-family:Alfa,serif;font-size:86px;line-height:.95;letter-spacing:.015em;text-transform:uppercase}
+.hero h1 .y{grid-column:2;grid-row:1 / span 2;align-self:end;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:6px}
+.hero h1 .y i{font-family:Tail,cursive;font-style:normal;font-size:38px;line-height:1;color:#fff;margin:0 0 -2px 6px}
+.hero h1 .y b{font-family:Alfa,serif;font-weight:400;font-size:62px;line-height:.9;color:#e35620;border-top:4px solid #e35620;padding-top:8px}
+.hero .base{position:absolute;z-index:3;left:64px;right:64px;bottom:34px;display:flex;justify-content:space-between;align-items:baseline;font-family:Work,sans-serif;font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.94);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero .base b{font-weight:700}
+.hero .base span em{font-style:normal;color:#ff7a3d}
+.hero .base span i{font-style:normal}
+/* plates: four more of their own photos, same table, edge to edge */
+.plates{display:grid;grid-template-columns:1fr 1fr;background:#000}
+.plate{position:relative;aspect-ratio:3/2;overflow:hidden}
+.plate img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.06 - var(--v,0)*.06))}
+.plate:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,9,7,.86) 0%,rgba(12,9,7,.6) 26%,rgba(12,9,7,.18) 44%,rgba(12,9,7,0) 58%)}
+.plate .cap b{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.plate .cap{position:absolute;z-index:2;left:64px;right:40px;bottom:32px}
+.plate .cap b{display:block;font-family:Alfa,serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.02;letter-spacing:.01em;color:#fff}
+.plate .cap span{display:block;margin-top:10px;font-size:17px;line-height:1.4;color:rgba(255,255,255,.88);max-width:520px}
+.serve{background:var(--or);color:#1a0f08;text-align:center;font-family:Work,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:18px;padding:28px 64px}
+.serve span{white-space:nowrap}
+.serve i{font-style:normal;opacity:.55;padding:0 .25em}
+
+/* sauce */
+.sauce{display:grid;grid-template-columns:1fr 1fr;min-height:760px;background:var(--ch)}
+.sauce .txt{display:flex;flex-direction:column;justify-content:center;padding:80px 64px 80px 64px}
+.sauce h2{font-family:Alfa,serif;font-weight:400;text-transform:uppercase;font-size:66px;line-height:1.02;color:#fff}
+.sauce h2 em{display:block;font-family:Tail,cursive;font-style:normal;text-transform:none;font-size:92px;line-height:.9;color:#e35620;margin:2px 0 6px -2px;transform:rotate(-4deg);transform-origin:0 100%}
+.sauce p{margin-top:28px;font-size:22px;line-height:1.5;color:rgba(244,236,220,.85);max-width:500px}
+.sauce .pic{position:relative;overflow:hidden}
+.sauce .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;background:var(--cr);color:var(--ink)}
+.visit .pic{position:relative;overflow:hidden;min-height:720px}
+.visit .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.visit .txt{padding:76px 64px 64px}
+.visit h2{font-family:Alfa,serif;font-weight:400;text-transform:uppercase;font-size:58px;line-height:1}
+.visit .town{font-family:Tail,cursive;font-size:40px;line-height:1;color:#e35620;margin-top:8px;transform:rotate(-3deg);transform-origin:0 100%}
+.visit .tel{display:block;margin-top:30px;font-family:Work,sans-serif;font-weight:700;font-size:40px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.visit table{margin-top:30px;border-collapse:collapse;font-size:18px;width:100%;max-width:470px}
+.visit td{padding:9px 0;border-bottom:1px solid rgba(35,28,22,.16)}
+.visit td+td{text-align:right;font-variant-numeric:tabular-nums}
+.visit .note{margin-top:14px;font-size:16px;color:#6b5d50}
+.visit .links{margin-top:30px;font-family:Work,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:16px}
+.visit .links a{border-bottom:2px solid var(--or);padding-bottom:2px;margin-right:28px}
+footer{background:var(--ch);color:rgba(244,236,220,.7);display:flex;align-items:center;justify-content:space-between;padding:26px 64px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+footer img{width:120px;height:auto}
+
+@media (max-width:760px){
+ .hero{height:844px;min-height:0}
+ .hero{background:#14100c}
+ .hero .ph{top:130px;bottom:auto;height:600px;object-position:50% 50%;transform-origin:50% 45%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 500px,transparent 600px);mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 500px,transparent 600px)}
+ .hero:before{background:linear-gradient(180deg,rgba(14,11,8,0) 0%,rgba(14,11,8,0) 40%,rgba(14,11,8,0) 70%,rgba(14,11,8,.35) 82%,rgba(14,11,8,.9) 100%)}
+ .nav{padding:16px 22px}
+ .nav img{width:104px}
+ .nav .call{font-size:15px;letter-spacing:.12em}
+ .hero h1{left:22px;right:auto;top:86px;column-gap:14px}
+ .hero h1 .s{font-size:40px;margin-bottom:2px}
+ .hero h1 .w{font-size:49px}
+ .hero h1 .y{grid-column:1;grid-row:auto;flex-direction:row;align-items:baseline;gap:10px;padding:8px 0 0}
+ .hero h1 .y i{font-size:30px;margin:0}
+ .hero h1 .y b{font-size:46px;border-top:0;padding-top:0}
+ .hero .base{left:22px;right:22px;bottom:24px;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;letter-spacing:.14em}
+ .hero .base b{font-size:14px}
+ .hero .base span em{display:none}
+ .hero .base span i{display:block;font-style:normal}
+ .hero .base span{text-wrap:balance}
+ .plates{grid-template-columns:1fr}
+ .plate .cap{left:22px;right:22px;bottom:20px}
+ .plate .cap b{font-size:25px}
+ .plate:after{background:linear-gradient(0deg,rgba(12,9,7,.9) 0%,rgba(12,9,7,.7) 30%,rgba(12,9,7,.2) 52%,rgba(12,9,7,0) 66%)}
+ .plate .cap span{font-size:14px}
+ .serve{font-size:14px;padding:22px 22px;line-height:1.9;letter-spacing:.14em}
+ .serve i{display:none}
+ .serve span{display:block}
+ .sauce{grid-template-columns:1fr;min-height:0}
+ .sauce .txt{padding:56px 22px 40px}
+ .sauce h2{font-size:40px}
+ .sauce h2 em{font-size:60px}
+ .sauce p{font-size:17px;margin-top:18px}
+ .sauce .pic{height:470px}
+ .visit{grid-template-columns:1fr}
+ .visit .pic{min-height:0;height:300px;order:2}
+ .visit .txt{padding:52px 22px 44px}
+ .visit h2{font-size:30px}
+ .visit .town{font-size:32px}
+ .visit .tel{font-size:28px;margin-top:24px}
+ .visit table{font-size:16px}
+ .visit .note{font-size:15px}
+ .visit .links{font-size:14px}
+ footer{flex-direction:column;gap:12px;padding:24px 22px;text-align:center;font-size:12px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+ <img class="ph" src="assets/img/ribs.jpg" alt="Kristine's Racks baby back ribs on a picnic table">
+ <nav class="nav"><img src="assets/img/logo.png" alt="Southside Restaurant/Spirits, Est. 1951"><a class="call" href="tel:+14196783715">419-678-3715</a></nav>
+ <h1><span class="s">Feeding</span><span class="w">Coldwater</span><span class="y"><i>since</i><b>1951</b></span></h1>
+ <div class="base"><b>490 S. Second St., Coldwater</b><span><i>Breakfast, lunch and dinner</i> <em>/</em> <i>Open 6 AM weekdays</i></span></div>
+</section>
+
+<section class="plates" id="plates">
+ <figure class="plate"><img src="assets/img/platter.jpg" alt="Smokehouse platter"><figcaption class="cap"><b>Smokehouse platter</b><span>Ribs, brisket, pulled pork and smoked wings, drizzled with 2 Willy's BBQ sauce.</span></figcaption></figure>
+ <figure class="plate"><img src="assets/img/brisket.jpg" alt="Brisket dinner with a dinner roll"><figcaption class="cap"><b>Brisket dinner</b><span>Twelve ounces of tender smoked brisket, two sides and a roll.</span></figcaption></figure>
+ <figure class="plate"><img src="assets/img/wings.jpg" alt="Wings in a basket with a beer"><figcaption class="cap"><b>Jumbo bone-in wings</b><span>Bare, breaded or smoked, tossed in your favorite sauce.</span></figcaption></figure>
+ <figure class="plate"><img src="assets/img/pizza.jpg" alt="Southside pizza"><figcaption class="cap"><b>Southside pizza</b><span>Nine, twelve or fifteen inch, from cheese to the Smokestack.</span></figcaption></figure>
+</section>
+<div class="serve"><span>Dine in</span> <i>/</i> <span>Drive thru carry out</span> <i>/</i> <span>Catering</span> <i>/</i> <span>Ice-cold fishbowls</span></div>
+
+<section class="sauce" id="sauce">
+ <div class="txt">
+  <h2>World-famous <em style="white-space:nowrap">2&nbsp;Willy's</em> BBQ sauce.</h2>
+  <p>Made in-house right here in Coldwater, and on just about everything we smoke.</p>
+ </div>
+ <div class="pic"><img src="assets/img/sauce.jpg" alt="A bottle of 2 Willy's BBQ sauce"></div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="pic"><img src="assets/img/dinner.jpg" alt="Smoked meats, sides and a cold beer"></div>
+ <div class="txt">
+  <h2>490 S. Second St.</h2>
+  <div class="town">Coldwater, Ohio 45828</div>
+  <a class="tel" href="tel:+14196783715">419-678-3715</a>
+  <table>
+   <tr><td>Monday to Thursday</td><td>6 AM to 10 PM</td></tr>
+   <tr><td>Friday</td><td>6 AM to 1 AM</td></tr>
+   <tr><td>Saturday</td><td>7:30 AM to 1 AM</td></tr>
+   <tr><td>Sunday</td><td>7:30 AM to 10 PM</td></tr>
+  </table>
+  <p class="note">Hours can change on holidays, so call to confirm.</p>
+  <div class="links"><a href="https://maps.google.com/?q=490+S+Second+St+Coldwater+OH+45828">Directions</a><a href="tel:+14196783715">Call</a></div>
+ </div>
+</section>
+<footer><img src="assets/img/logo.png" alt="Southside"><span>Concept mockup by Wade In Marketing</span></footer>
+
+<script>
+const hero=document.querySelector('.hero'),plates=[...document.querySelectorAll('.plate')];
+function motion(){
+ const vh=innerHeight,y=scrollY;
+ hero.style.setProperty('--h',Math.min(1,y/vh).toFixed(4));
+ plates.forEach(p=>{const r=p.getBoundingClientRect();const v=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));p.style.setProperty('--v',v.toFixed(4))});
+ requestAnimationFrame(motion);
+}
+if(!/static/.test(location.search))motion();else plates.forEach(p=>p.style.setProperty('--v',1));
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fort Recovery Lumber Co., Fort Recovery OH</title>
+<style>
+@font-face{font-family:Arvo;src:url(assets/fonts/Arvo-Bold.ttf);font-weight:700}
+@font-face{font-family:Barlow;src:url(assets/fonts/Barlow-Regular.ttf);font-weight:400}
+@font-face{font-family:Barlow;src:url(assets/fonts/Barlow-Medium.ttf);font-weight:500}
+@font-face{font-family:Barlow;src:url(assets/fonts/Barlow-SemiBold.ttf);font-weight:600}
+:root{--blue:#274e9d;--navy:#13264d;--cream:#f4f0e6;--ink:#1d2433}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);color:var(--ink);font-family:Barlow,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+/* hero: a red pole building in a wheat field, from their own project photos */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#cfe0f0}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:translateY(calc(var(--h,0)*60px)) scale(calc(1 + var(--h,0)*.04))}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 26%,rgba(0,0,0,0) 70%,rgba(10,22,12,.55) 100%)}
+.nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 56px}
+.nav img{width:180px;height:auto}
+.nav .call{font-family:Barlow;font-weight:600;font-size:23px;letter-spacing:.02em;color:var(--navy)}
+.hero h1{position:absolute;z-index:3;left:56px;right:56px;top:116px;font-family:Arvo,Georgia,serif;font-weight:700;font-size:66px;line-height:1.02;letter-spacing:-.01em;color:var(--navy);white-space:nowrap}
+.hero .base{position:absolute;z-index:3;left:56px;right:56px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;font-size:20px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero .base b{font-weight:600;font-size:22px}
+
+/* what they supply: three of their project photos */
+.work{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--cream)}
+.work figure{position:relative}
+.work .pic{height:560px;overflow:hidden}
+.work .pic img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.05 - var(--v,0)*.05))}
+.work figcaption{padding:26px 36px 34px}
+.work b{display:block;font-family:Arvo,serif;font-size:30px;color:var(--navy)}
+.work span{display:block;margin-top:6px;font-size:19px;line-height:1.45;color:#4a5263}
+.lines{border-top:1px solid rgba(19,38,77,.15);padding:26px 56px 30px;text-align:center;font-size:20px;line-height:1.7;color:var(--navy);font-weight:500}
+.lines span{white-space:nowrap}
+.lines i{font-style:normal;color:#9aa3b5;padding:0 .45em}
+
+/* delivery */
+.deliver{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:#fff;min-height:760px}
+.deliver .pic{position:relative;overflow:hidden}
+.deliver .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.deliver .txt{display:flex;flex-direction:column;justify-content:center;padding:80px 64px}
+.deliver h2{font-family:Arvo,serif;font-size:64px;line-height:1.05;text-wrap:balance}
+.deliver p{margin-top:26px;font-size:22px;line-height:1.5;color:rgba(255,255,255,.85);max-width:520px}
+.deliver .est{margin-top:34px;font-size:22px;font-weight:600;color:#fff}
+.deliver .est a{border-bottom:2px solid #8fb0ea}
+
+/* visit: type set on their own drone shot of the yard */
+.yard{position:relative;min-height:980px;overflow:hidden;color:#fff;background:#3b3f44}
+.yard .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(calc(1.06 - var(--y,0)*.06))}
+.yard:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,44,.86) 0%,rgba(12,22,44,.66) 34%,rgba(12,22,44,0) 62%)}
+.yard .txt{position:relative;z-index:2;padding:110px 56px 90px;max-width:640px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.yard h2{font-family:Arvo,serif;font-size:62px;line-height:1.05;white-space:nowrap}
+.yard .town{margin-top:10px;font-size:23px;font-weight:500;color:#cfdcf6}
+.yard .tel{display:block;margin-top:34px;font-family:Arvo,serif;font-size:48px;font-variant-numeric:tabular-nums}
+.yard .mail{display:block;margin-top:6px;font-size:20px;color:rgba(255,255,255,.85)}
+.yard table{margin-top:30px;border-collapse:collapse;font-size:21px;width:100%;max-width:480px}
+.yard td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.yard td+td{text-align:right;font-variant-numeric:tabular-nums}
+.yard .note{margin-top:14px;font-size:17px;color:rgba(255,255,255,.78)}
+.yard .links{margin-top:30px;font-weight:600;font-size:20px}
+.yard .links a{border-bottom:2px solid #8fb0ea;margin-right:28px;padding-bottom:2px}
+footer{background:var(--navy);color:rgba(255,255,255,.75);display:flex;justify-content:space-between;align-items:center;padding:24px 56px;font-size:16px}
+footer img{width:110px}
+
+@media (max-width:760px){
+ .hero{height:844px;min-height:0}
+ .hero .ph{object-position:38% 0}
+ .nav{padding:14px 20px}
+ .nav img{width:104px}
+ .nav .call{font-size:18px}
+ .hero h1{left:20px;right:16px;top:96px;white-space:normal;letter-spacing:-.02em;line-height:1}
+ .hero h1 span{display:block;width:max-content;white-space:nowrap}
+ .hero h1 .l1{font-size:31.5px}
+ .hero h1 .l2{font-size:69px;margin-top:4px}
+ .hero .base{left:20px;right:20px;bottom:22px;flex-direction:column;align-items:flex-start;gap:4px;font-size:17px}
+ .hero .base b{font-size:19px}
+ .work{grid-template-columns:1fr}
+ .work .pic{height:300px}
+ .work figcaption{padding:18px 20px 26px}
+ .work b{font-size:25px}
+ .work span{font-size:16px}
+ .lines{padding:22px 20px 26px;font-size:17px}
+ .lines i{display:none}
+ .lines span{display:inline-block;margin:0 .5em}
+ .deliver{grid-template-columns:1fr;min-height:0}
+ .deliver .pic{height:470px}
+ .deliver .txt{padding:48px 20px 52px}
+ .deliver h2{font-size:40px}
+ .deliver p,.deliver .est{font-size:18px}
+ .yard{min-height:0;padding-top:430px;background:#1a2438}
+ .yard .ph{height:560px;object-position:50% 30%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+ .yard:after{background:linear-gradient(180deg,rgba(12,22,44,0) 0,rgba(12,22,44,0) 300px,rgba(18,28,48,.85) 520px,#1a2438 600px)}
+ .yard .txt{padding:0 20px 46px}
+ .yard h2{font-size:33px}
+ .yard .town{font-size:18px}
+ .yard .tel{font-size:36px;margin-top:24px}
+ .yard .mail{font-size:17px}
+ .yard table{font-size:17px}
+ .yard .note{font-size:15px}
+ .yard .links{font-size:17px}
+ footer{flex-direction:column;gap:12px;padding:24px 20px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+ <img class="ph" src="assets/img/barn.jpg" alt="A red pole building beside a wheat field">
+ <nav class="nav"><img src="assets/img/logo-blue.png" alt="Ft. Recovery Lumber Co., Est. 1915"><a class="call" href="tel:+14193754166">419-375-4166</a></nav>
+ <h1><span class="l1">Family-owned lumber</span> <span class="l2">since 1915.</span></h1>
+ <div class="base"><b>2550 Wabash Road, Fort Recovery</b><span>Lumber, pole buildings, estimates and delivery</span></div>
+</section>
+
+<section class="work" id="work">
+ <figure><div class="pic"><img src="assets/img/polebarn.jpg" alt="Red pole building"></div><figcaption><b>Pole buildings</b><span>Custom pole building materials, design guidance and a free estimate.</span></figcaption></figure>
+ <figure><div class="pic"><img src="assets/img/home.jpg" alt="White farmhouse"></div><figcaption><b>Homes and garages</b><span>Lumber, windows, doors, roofing and siding for the whole build.</span></figcaption></figure>
+ <figure><div class="pic"><img src="assets/img/kitchen.jpg" alt="Wood kitchen cabinets"></div><figcaption><b>Kitchens and baths</b><span>Cabinetry, countertops and flooring for the inside.</span></figcaption></figure>
+</section>
+<div class="lines"><span>Doors</span> <i>/</i> <span>Windows</span> <i>/</i> <span>Roofing and siding</span> <i>/</i> <span>Porch and deck</span> <i>/</i> <span>Metal</span> <i>/</i> <span>Insulation</span> <i>/</i> <span>Mouldings and millwork</span> <i>/</i> <span>Hardware and fasteners</span> <i>/</i> <span>Tools</span></div>
+
+<section class="deliver" id="deliver">
+ <div class="pic"><img src="assets/img/truck.jpg" alt="Boom truck loaded with lumber"></div>
+ <div class="txt">
+  <h2>Delivered right where you need it.</h2>
+  <p>Boom trucks, semis and local delivery for homes, farms and commercial jobs around Fort Recovery and into Indiana.</p>
+  <div class="est">Planning a pole building? <a href="tel:+14193754166">Call for a free estimate.</a></div>
+ </div>
+</section>
+
+<section class="yard" id="visit">
+ <img class="ph" src="assets/img/yard.jpg" alt="The lumber yard on Wabash Road from above">
+ <div class="txt">
+  <h2>2550 Wabash Road</h2>
+  <div class="town">Fort Recovery, Ohio 45846</div>
+  <a class="tel" href="tel:+14193754166">419-375-4166</a>
+  <a class="mail" href="mailto:frlumber@bright.net">frlumber@bright.net</a>
+  <table>
+   <tr><td>Monday to Thursday</td><td>7:30 AM to 5 PM</td></tr>
+   <tr><td>Friday</td><td>7:30 AM to 4 PM</td></tr>
+   <tr><td>Saturday</td><td>7:30 AM to noon</td></tr>
+  </table>
+  <p class="note">Holiday hours vary, so call to confirm.</p>
+  <div class="links"><a href="https://maps.google.com/?q=2550+Wabash+Rd+Fort+Recovery+OH+45846">Directions</a><a href="tel:+14193754166">Call</a></div>
+ </div>
+</section>
+<footer><img src="assets/img/logo-white.png" alt="Ft. Recovery Lumber Co."><span>Concept mockup by Wade In Marketing</span></footer>
+
+<script>
+const hero=document.querySelector('.hero'),pics=[...document.querySelectorAll('.work figure')],yard=document.querySelector('.yard');
+function motion(){
+ const vh=innerHeight,y=scrollY;
+ hero.style.setProperty('--h',Math.min(1,y/vh).toFixed(4));
+ pics.forEach(p=>{const r=p.getBoundingClientRect();p.style.setProperty('--v',Math.min(1,Math.max(0,(vh-r.top)/(vh*.9))).toFixed(4))});
+ const r=yard.getBoundingClientRect();yard.style.setProperty('--y',Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height))).toFixed(4));
+ requestAnimationFrame(motion);
+}
+if(!/static/.test(location.search))motion();else pics.forEach(p=>p.style.setProperty('--v',1));
+</script>
+</body>
+</html>
